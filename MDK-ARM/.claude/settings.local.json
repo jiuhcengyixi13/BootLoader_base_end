@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la \"d:/bootlader/旧城以西的bootloader/BootLoder_ZET6-main/BootLoder_ZET6-main/\")",
+      "Read(//d/bootlader/旧城以西的bootloader/BootLoder_ZET6-main/BootLoder_ZET6-main/**)"
+    ]
+  }
+}

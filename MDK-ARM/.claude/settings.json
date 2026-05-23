@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xxd)",
+      "Bash(sed -i '145s/^[[:space:]]*/    /' 'd:/bootlader/旧城以西的bootloader/BootLoder_ZET6-main/BootLoder_ZET6-main/Core/Src/main.c')",
+      "Bash(sed -i '146s/^[[:space:]]*/    /' 'd:/bootlader/旧城以西的bootloader/BootLoder_ZET6-main/BootLoder_ZET6-main/Core/Src/main.c')",
+      "Read(//d/stm32project/pa0_led1/MDK-ARM/**)",
+      "Read(//d/stm32project/pa0_led1/**)",
+      "Bash(sed -i '144s/g_busy_processing = 0;/HAL_UARTEx_ReceiveToIdle_IT\\(\\\\&huart1, g_uart_rec_buff, BOOTLOADER_UART_REC_BUFF_LEN\\);/' main.c)",
+      "Bash(sed -i '145s/HAL_UARTEx_ReceiveToIdle_IT\\(\\\\&huart1, g_uart_rec_buff, BOOTLOADER_UART_REC_BUFF_LEN\\);/g_busy_processing = 0;/' main.c)"
+    ]
+  }
+}

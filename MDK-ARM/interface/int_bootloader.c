@@ -312,11 +312,11 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
  */
 void Int_bootloader_show_progress(void)
 {
-    static uint32_t last_len = 0;  // 静态变量，记录上次打印的长度
-    if (g_uart_rec_full_len != last_len)
+    static uint32_t s_last_len = 0;  // 静态变量，记录上次打印的长度
+    if (g_uart_rec_full_len != s_last_len)
     {
         printf("Received: %d bytes\n", g_uart_rec_full_len);
-        last_len = g_uart_rec_full_len;
+        s_last_len = g_uart_rec_full_len;
     }
 }
 

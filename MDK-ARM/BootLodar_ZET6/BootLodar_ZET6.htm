@@ -3,7 +3,7 @@
 <title>Static Call Graph - [BootLodar_ZET6\BootLodar_ZET6.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image BootLodar_ZET6\BootLodar_ZET6.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Mon May 25 10:28:15 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Tue May 26 09:15:17 2026
 <BR><P>
 <H3>Maximum Stack Usage =        144 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -399,8 +399,8 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[55]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 </UL>
-<BR>[Called By]<UL><LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_bootloader_check_timeout
-<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_bootloader_jump_to_app
+<BR>[Called By]<UL><LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_BootloaderCheckTimeout
+<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_BootloaderJumpToApp
 </UL>
 
 <P><STRONG><a name="[58]"></a>HAL_FLASHEx_Erase</STRONG> (Thumb, 168 bytes, Stack size 24 bytes, stm32f1xx_hal_flash_ex.o(i.HAL_FLASHEx_Erase))
@@ -410,7 +410,7 @@ Global Symbols
 <LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FLASH_PageErase
 <LI><a href="#[54]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FLASH_WaitForLastOperation
 </UL>
-<BR>[Called By]<UL><LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_flash_erase_page
+<BR>[Called By]<UL><LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_FlashErasePage
 </UL>
 
 <P><STRONG><a name="[99]"></a>HAL_FLASH_Lock</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, stm32f1xx_hal_flash.o(i.HAL_FLASH_Lock))
@@ -424,8 +424,8 @@ Global Symbols
 <LI><a href="#[51]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_llsr
 <LI><a href="#[54]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FLASH_WaitForLastOperation
 </UL>
-<BR>[Called By]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_flash_write_with_last
-<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_flash_write_no_last
+<BR>[Called By]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_FlashWriteWithLast
+<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_FlashWriteNoLast
 </UL>
 
 <P><STRONG><a name="[98]"></a>HAL_FLASH_Unlock</STRONG> (Thumb, 36 bytes, Stack size 0 bytes, stm32f1xx_hal_flash.o(i.HAL_FLASH_Unlock))
@@ -447,7 +447,7 @@ Global Symbols
 <P><STRONG><a name="[55]"></a>HAL_GetTick</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, stm32f1xx_hal.o(i.HAL_GetTick))
 <BR><BR>[Called By]<UL><LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_WaitOnFlagUntilTimeout
 <LI><a href="#[80]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_Transmit
-<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_bootloader_check_timeout
+<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_BootloaderCheckTimeout
 <LI><a href="#[6a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_OscConfig
 <LI><a href="#[65]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_RCC_ClockConfig
 <LI><a href="#[57]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Delay
@@ -568,7 +568,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[6d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_Start_Receive_IT
 </UL>
-<BR>[Called By]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_bootloader_init
+<BR>[Called By]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_BootloaderInit
 <LI><a href="#[46]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[6e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_RxEventCallback
 </UL>
@@ -588,7 +588,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[70]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_MspDeInit
 </UL>
-<BR>[Called By]<UL><LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_bootloader_jump_to_app
+<BR>[Called By]<UL><LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_BootloaderJumpToApp
 </UL>
 
 <P><STRONG><a name="[75]"></a>HAL_UART_ErrorCallback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, stm32f1xx_hal_uart.o(i.HAL_UART_ErrorCallback))
@@ -659,74 +659,74 @@ Global Symbols
 <P><STRONG><a name="[2]"></a>HardFault_Handler</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, stm32f1xx_it.o(i.HardFault_Handler))
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32f103xe.o(RESET)
 </UL>
-<P><STRONG><a name="[82]"></a>Int_bootloader_check_timeout</STRONG> (Thumb, 60 bytes, Stack size 8 bytes, int_bootloader.o(i.Int_bootloader_check_timeout))
-<BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = Int_bootloader_check_timeout &rArr; Int_bootloader_jump_to_app &rArr; HAL_UART_DeInit &rArr; HAL_UART_MspDeInit &rArr; HAL_GPIO_DeInit
+<P><STRONG><a name="[82]"></a>Int_BootloaderCheckTimeout</STRONG> (Thumb, 60 bytes, Stack size 8 bytes, int_bootloader.o(i.Int_BootloaderCheckTimeout))
+<BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = Int_BootloaderCheckTimeout &rArr; Int_BootloaderJumpToApp &rArr; HAL_UART_DeInit &rArr; HAL_UART_MspDeInit &rArr; HAL_GPIO_DeInit
 </UL>
 <BR>[Calls]<UL><LI><a href="#[57]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Delay
 <LI><a href="#[55]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 <LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
-<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_bootloader_jump_to_app
+<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_BootloaderJumpToApp
 </UL>
 <BR>[Called By]<UL><LI><a href="#[46]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[85]"></a>Int_bootloader_init</STRONG> (Thumb, 68 bytes, Stack size 8 bytes, int_bootloader.o(i.Int_bootloader_init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = Int_bootloader_init &rArr; HAL_UARTEx_ReceiveToIdle_IT &rArr; UART_Start_Receive_IT
+<P><STRONG><a name="[85]"></a>Int_BootloaderInit</STRONG> (Thumb, 68 bytes, Stack size 8 bytes, int_bootloader.o(i.Int_BootloaderInit))
+<BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = Int_BootloaderInit &rArr; HAL_UARTEx_ReceiveToIdle_IT &rArr; UART_Start_Receive_IT
 </UL>
 <BR>[Calls]<UL><LI><a href="#[6c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_ReceiveToIdle_IT
 </UL>
 <BR>[Called By]<UL><LI><a href="#[46]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[84]"></a>Int_bootloader_jump_to_app</STRONG> (Thumb, 108 bytes, Stack size 16 bytes, int_bootloader.o(i.Int_bootloader_jump_to_app))
-<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = Int_bootloader_jump_to_app &rArr; HAL_UART_DeInit &rArr; HAL_UART_MspDeInit &rArr; HAL_GPIO_DeInit
+<P><STRONG><a name="[84]"></a>Int_BootloaderJumpToApp</STRONG> (Thumb, 108 bytes, Stack size 16 bytes, int_bootloader.o(i.Int_BootloaderJumpToApp))
+<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = Int_BootloaderJumpToApp &rArr; HAL_UART_DeInit &rArr; HAL_UART_MspDeInit &rArr; HAL_GPIO_DeInit
 </UL>
 <BR>[Calls]<UL><LI><a href="#[57]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Delay
 <LI><a href="#[6f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UART_DeInit
 <LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_bootloader_check_timeout
+<BR>[Called By]<UL><LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_BootloaderCheckTimeout
 </UL>
 
-<P><STRONG><a name="[86]"></a>Int_bootloader_show_progress</STRONG> (Thumb, 34 bytes, Stack size 8 bytes, int_bootloader.o(i.Int_bootloader_show_progress))
-<BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = Int_bootloader_show_progress &rArr; __2printf
+<P><STRONG><a name="[86]"></a>Int_BootloaderShowProgress</STRONG> (Thumb, 34 bytes, Stack size 8 bytes, int_bootloader.o(i.Int_BootloaderShowProgress))
+<BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = Int_BootloaderShowProgress &rArr; __2printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[83]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[46]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[87]"></a>Int_flash_erase</STRONG> (Thumb, 78 bytes, Stack size 24 bytes, int_bootloader.o(i.Int_flash_erase))
-<BR><BR>[Stack]<UL><LI>Max Depth = 96<LI>Call Chain = Int_flash_erase &rArr; Int_flash_erase_page &rArr; HAL_FLASHEx_Erase &rArr; FLASH_WaitForLastOperation
+<P><STRONG><a name="[87]"></a>Int_FlashErase</STRONG> (Thumb, 78 bytes, Stack size 24 bytes, int_bootloader.o(i.Int_FlashErase))
+<BR><BR>[Stack]<UL><LI>Max Depth = 96<LI>Call Chain = Int_FlashErase &rArr; Int_FlashErasePage &rArr; HAL_FLASHEx_Erase &rArr; FLASH_WaitForLastOperation
 </UL>
-<BR>[Calls]<UL><LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_flash_erase_page
-</UL>
-<BR>[Called By]<UL><LI><a href="#[46]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-</UL>
-
-<P><STRONG><a name="[89]"></a>Int_flash_write_halfword</STRONG> (Thumb, 160 bytes, Stack size 8 bytes, int_bootloader.o(i.Int_flash_write_halfword))
-<BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = Int_flash_write_halfword &rArr; Int_flash_write_with_last &rArr; HAL_FLASH_Program &rArr; FLASH_WaitForLastOperation
-</UL>
-<BR>[Calls]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_flash_write_with_last
-<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_flash_write_no_last
+<BR>[Calls]<UL><LI><a href="#[88]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_FlashErasePage
 </UL>
 <BR>[Called By]<UL><LI><a href="#[46]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[8b]"></a>Int_flash_write_no_last</STRONG> (Thumb, 66 bytes, Stack size 16 bytes, int_bootloader.o(i.Int_flash_write_no_last))
-<BR><BR>[Stack]<UL><LI>Max Depth = 80<LI>Call Chain = Int_flash_write_no_last &rArr; HAL_FLASH_Program &rArr; FLASH_WaitForLastOperation
+<P><STRONG><a name="[89]"></a>Int_FlashWriteHalfword</STRONG> (Thumb, 160 bytes, Stack size 8 bytes, int_bootloader.o(i.Int_FlashWriteHalfword))
+<BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = Int_FlashWriteHalfword &rArr; Int_FlashWriteWithLast &rArr; HAL_FLASH_Program &rArr; FLASH_WaitForLastOperation
 </UL>
-<BR>[Calls]<UL><LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_FLASH_Program
+<BR>[Calls]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_FlashWriteWithLast
+<LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_FlashWriteNoLast
 </UL>
-<BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_flash_write_halfword
+<BR>[Called By]<UL><LI><a href="#[46]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[8a]"></a>Int_flash_write_with_last</STRONG> (Thumb, 70 bytes, Stack size 16 bytes, int_bootloader.o(i.Int_flash_write_with_last))
-<BR><BR>[Stack]<UL><LI>Max Depth = 80<LI>Call Chain = Int_flash_write_with_last &rArr; HAL_FLASH_Program &rArr; FLASH_WaitForLastOperation
+<P><STRONG><a name="[8b]"></a>Int_FlashWriteNoLast</STRONG> (Thumb, 66 bytes, Stack size 16 bytes, int_bootloader.o(i.Int_FlashWriteNoLast))
+<BR><BR>[Stack]<UL><LI>Max Depth = 80<LI>Call Chain = Int_FlashWriteNoLast &rArr; HAL_FLASH_Program &rArr; FLASH_WaitForLastOperation
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_FLASH_Program
 </UL>
-<BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_flash_write_halfword
+<BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_FlashWriteHalfword
+</UL>
+
+<P><STRONG><a name="[8a]"></a>Int_FlashWriteWithLast</STRONG> (Thumb, 70 bytes, Stack size 16 bytes, int_bootloader.o(i.Int_FlashWriteWithLast))
+<BR><BR>[Stack]<UL><LI>Max Depth = 80<LI>Call Chain = Int_FlashWriteWithLast &rArr; HAL_FLASH_Program &rArr; FLASH_WaitForLastOperation
+</UL>
+<BR>[Calls]<UL><LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_FLASH_Program
+</UL>
+<BR>[Called By]<UL><LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_FlashWriteHalfword
 </UL>
 
 <P><STRONG><a name="[97]"></a>MX_GPIO_Init</STRONG> (Thumb, 58 bytes, Stack size 8 bytes, gpio.o(i.MX_GPIO_Init))
@@ -802,9 +802,9 @@ Global Symbols
 <P><STRONG><a name="[83]"></a>__2printf</STRONG> (Thumb, 0 bytes, Stack size 24 bytes, printf8.o(i.__0printf$8))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = __2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_bootloader_show_progress
-<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_bootloader_check_timeout
-<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_bootloader_jump_to_app
+<BR>[Called By]<UL><LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_BootloaderShowProgress
+<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_BootloaderCheckTimeout
+<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_BootloaderJumpToApp
 </UL>
 
 <P><STRONG><a name="[a8]"></a>__scatterload_copy</STRONG> (Thumb, 14 bytes, Stack size unknown bytes, handlers.o(i.__scatterload_copy), UNUSED)
@@ -825,11 +825,11 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_USART1_UART_Init
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MX_GPIO_Init
-<LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_flash_write_halfword
-<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_flash_erase
-<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_bootloader_show_progress
-<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_bootloader_init
-<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_bootloader_check_timeout
+<LI><a href="#[89]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_FlashWriteHalfword
+<LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_FlashErase
+<LI><a href="#[86]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_BootloaderShowProgress
+<LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_BootloaderInit
+<LI><a href="#[82]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_BootloaderCheckTimeout
 <LI><a href="#[6c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_UARTEx_ReceiveToIdle_IT
 <LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_Init
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_FLASH_Unlock
@@ -922,12 +922,12 @@ Local Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[58]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_FLASHEx_Erase
 </UL>
 
-<P><STRONG><a name="[88]"></a>Int_flash_erase_page</STRONG> (Thumb, 66 bytes, Stack size 32 bytes, int_bootloader.o(i.Int_flash_erase_page))
-<BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = Int_flash_erase_page &rArr; HAL_FLASHEx_Erase &rArr; FLASH_WaitForLastOperation
+<P><STRONG><a name="[88]"></a>Int_FlashErasePage</STRONG> (Thumb, 66 bytes, Stack size 32 bytes, int_bootloader.o(i.Int_FlashErasePage))
+<BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = Int_FlashErasePage &rArr; HAL_FLASHEx_Erase &rArr; FLASH_WaitForLastOperation
 </UL>
 <BR>[Calls]<UL><LI><a href="#[58]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_FLASHEx_Erase
 </UL>
-<BR>[Called By]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_flash_erase
+<BR>[Called By]<UL><LI><a href="#[87]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Int_FlashErase
 </UL>
 
 <P><STRONG><a name="[94]"></a>_printf_core</STRONG> (Thumb, 984 bytes, Stack size 104 bytes, printf8.o(i._printf_core), UNUSED)

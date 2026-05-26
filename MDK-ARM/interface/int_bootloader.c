@@ -33,7 +33,7 @@ static uint32_t g_last_erased_page = 0xFFFFFFFF;
 // 主循环处理数据时置1，处理完置0，ISR中检测到此标志则暂存数据长度但不重启接收
 volatile uint8_t g_busy_processing = 0;
 
-// ==================== [旧函数] Int_flash_erase — 原始版本 ====================
+// ==================== [旧函数] Int_FlashErase — 原始版本 ====================
 // [致命BUG说明]
 // 原逻辑每收到一包(512字节)都会检查并擦除。STM32F103ZET6的Flash页大小是2KB。
 // 第1包写入512字节后，第2包到达时检查发现地址已有数据(非0xFF) → 擦除整页 →
@@ -43,7 +43,7 @@ volatile uint8_t g_busy_processing = 0;
 // 用 g_last_erased_page 追踪已擦除的页地址。只有当写入地址跨越到新页时才擦除。
 // 同一页内的多次写入不再触发擦除，完美解决问题。
 //
-// void Int_flash_erase(void)  ← 原函数签名
+// void Int_FlashErase(void)  ← 原函数签名
 // {
 //     uint8_t is_erase = 0;
 //     uint32_t page_addr = 0;
@@ -75,7 +75,7 @@ volatile uint8_t g_busy_processing = 0;
  * @brief 擦除指定的Flash页（若需要）
  * @param page_addr 页起始地址（必须页对齐）
  */
-static void Int_flash_erase_page(uint32_t page_addr)
+static void Int_FlashErasePage(uint32_t page_addr)
 {
     // 检查该页是否需要擦除（页内是否全为0xFF）
     uint8_t need_erase = 0;
@@ -106,7 +106,7 @@ static void Int_flash_erase_page(uint32_t page_addr)
  *          ★ 修复了原版每包都擦除导致前包数据丢失的致命Bug ★
  *          ★ 新增跨页处理：一包数据可能跨越两个2KB页，两个页都要检查擦除 ★
  */
-void Int_flash_erase(void)
+void Int_FlashErase(void)
 {
     // 计算本包数据的起止地址
     uint32_t start_addr = APP_START_ADDRESS + g_uart_rec_offset;
@@ -120,13 +120,13 @@ void Int_flash_erase(void)
     // 擦除起始页（如果与上次不是同一页）
     if (start_page != g_last_erased_page)
     {
-        Int_flash_erase_page(start_page);
+        Int_FlashErasePage(start_page);
     }
 
     // ★修复跨页问题★ 如果数据跨越了页边界，也需要擦除结束页
     if (end_page != start_page && end_page != g_last_erased_page)
     {
-        Int_flash_erase_page(end_page);
+        Int_FlashErasePage(end_page);
     }
 
     // 记录最后一页为已擦除（下次同一页不重复擦除）
@@ -137,7 +137,7 @@ void Int_flash_erase(void)
  * @details 将上次遗留的单字节与本次数据拼接后以半字为单位写入Flash
  *          适用于上次接收数据长度为奇数，遗留了一个字节的情况
  */
-void Int_flash_write_with_last(void)
+void Int_FlashWriteWithLast(void)
 {
     // 以半字（2字节）为单位遍历接收缓冲区
     for (uint16_t i = 0; i < g_uart_rec_len; i += 2)
@@ -164,7 +164,7 @@ void Int_flash_write_with_last(void)
  * @details 直接将数据以半字为单位写入Flash
  *          适用于数据长度为偶数，无需拼接遗留字节的情况
  */
-void Int_flash_write_no_last(void)
+void Int_FlashWriteNoLast(void)
 {
     // 以半字（2字节）为单位遍历接收缓冲区
     for (uint16_t i = 0; i < g_uart_rec_len; i += 2)
@@ -187,7 +187,7 @@ void Int_flash_write_no_last(void)
  * @details 根据当前接收数据长度和遗留字节标志，选择合适的写入方式
  *          处理奇偶长度数据的正确拼接，确保数据完整性
  */
-void Int_flash_write_halfword(void)
+void Int_FlashWriteHalfword(void)
 {
     // 计算总长度（当前帧长度 + 遗留字节数）的奇偶性
     if ((g_uart_rec_len + g_last_byte_flag) % 2 == 0)
@@ -196,13 +196,13 @@ void Int_flash_write_halfword(void)
         if (g_last_byte_flag)
         {
             // 有遗留字节，且当前帧长度为奇数
-            Int_flash_write_with_last();
+            Int_FlashWriteWithLast();
             g_uart_rec_offset += g_uart_rec_len + 1; // 更新偏移量（包含遗留字节）
         }
         else
         {
             // 无遗留字节，且当前帧长度为偶数
-            Int_flash_write_no_last();
+            Int_FlashWriteNoLast();
             g_uart_rec_offset += g_uart_rec_len; // 更新偏移量
         }
         g_last_byte_flag = 0; // 清除遗留字节标志
@@ -213,14 +213,14 @@ void Int_flash_write_halfword(void)
         if (g_last_byte_flag)
         {
             // 有遗留字节，且当前帧长度为偶数
-            Int_flash_write_with_last();
+            Int_FlashWriteWithLast();
             g_last_byte = g_uart_rec_buff[g_uart_rec_len - 1]; // 保存最后一个字节
             g_uart_rec_offset += g_uart_rec_len;
         }
         else
         {
             // 无遗留字节，且当前帧长度为奇数
-            Int_flash_write_no_last();
+            Int_FlashWriteNoLast();
             g_last_byte = g_uart_rec_buff[g_uart_rec_len - 1]; // 保存最后一个字节
             g_uart_rec_offset += g_uart_rec_len - 1;
         }
@@ -233,7 +233,7 @@ void Int_flash_write_halfword(void)
  * @details 初始化串口空闲中断接收，清除标志位，避免启动前接收数据导致溢出
  *          调用后开始监听串口数据
  */
-void Int_bootloader_init(void)
+void Int_BootloaderInit(void)
 {
     // 清除串口溢出标志（ORE）和空闲帧标志（IDLE）
     // 确保启动前串口状态干净，避免误触发中断
@@ -270,7 +270,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
     }
 }
 
-// ==================== [旧函数] Int_bootloader_jump_to_app — 原始版本 ====================
+// ==================== [旧函数] Int_BootloaderJumpToApp — 原始版本 ====================
 // [致命BUG说明]
 // 1. 跳转前只调用了 __disable_irq()，但没有关闭 SysTick！
 //    SysTick 每秒触发1000次中断，跳转后 APP 的向量表中如果没有正确的
@@ -279,7 +279,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
 // 3. 栈顶地址校验条件 ((app_stack_top & 0xffff0000) != 0x20000000)
 //    使用了误导性的宏名 APP_TOP_ADDR，且仅校验高16位，不够严谨。
 //
-// void Int_bootloader_jump_to_app(void)  ← 原函数签名
+// void Int_BootloaderJumpToApp(void)  ← 原函数签名
 // {
 //     typedef void (*pFunc)(void);
 //     uint32_t app_stack_top       = *(volatile uint32_t *)(APP_START_ADDRESS);
@@ -310,7 +310,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
  * @brief 显示接收进度
  * @details 只有当数据长度变化时才打印，避免频繁输出
  */
-void Int_bootloader_show_progress(void)
+void Int_BootloaderShowProgress(void)
 {
     static uint32_t s_last_len = 0;  // 静态变量，记录上次打印的长度
     if (g_uart_rec_full_len != s_last_len)
@@ -325,7 +325,7 @@ void Int_bootloader_show_progress(void)
  * @details 检测是否超过接收超时时间，若超时且已接收数据则跳转到应用程序
  * @return 1=已跳转，0=未跳转
  */
-uint8_t Int_bootloader_check_timeout(void)
+uint8_t Int_BootloaderCheckTimeout(void)
 {
     if (g_uart_rec_full_len > 0 &&
         (HAL_GetTick() - g_last_receive_time) > RECEIVE_TIMEOUT_MS)
@@ -333,7 +333,7 @@ uint8_t Int_bootloader_check_timeout(void)
         printf("Receive complete! Total: %d bytes\n", g_uart_rec_full_len);
         printf("Jumping to application...\n");
         HAL_Delay(500);
-        Int_bootloader_jump_to_app();
+        Int_BootloaderJumpToApp();
         return 1;  // 已跳转
     }
     return 0;  // 未跳转
@@ -349,7 +349,7 @@ uint8_t Int_bootloader_check_timeout(void)
  *          5. 关闭所有中断 → 防止跳转过程中被中断打断
  *          6. 设置MSP + VTOR + 跳转
  */
-void Int_bootloader_jump_to_app(void)
+void Int_BootloaderJumpToApp(void)
 {
     typedef void (*pFunc)(void);
 

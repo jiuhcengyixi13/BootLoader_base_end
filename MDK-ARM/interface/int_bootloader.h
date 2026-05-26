@@ -18,11 +18,11 @@
 #define SRAM_END_ADDR      0x20010000  /* SRAM结束地址 (64KB) */
 #define RECEIVE_TIMEOUT_MS 2000
 
-void Int_bootloader_init(void);
-void Int_flash_erase(void);
-void Int_flash_write_halfword(void);
-void Int_bootloader_jump_to_app(void);
-uint8_t Int_bootloader_check_timeout(void);
-void Int_bootloader_show_progress(void);
+void Int_BootloaderInit(void);
+void Int_FlashErase(void);
+void Int_FlashWriteHalfword(void);
+void Int_BootloaderJumpToApp(void);
+uint8_t Int_BootloaderCheckTimeout(void);
+void Int_BootloaderShowProgress(void);
 
 #endif

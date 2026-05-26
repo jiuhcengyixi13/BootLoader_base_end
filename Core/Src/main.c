@@ -116,7 +116,7 @@ int main(void)
 
   // 启动Bootloader串口空闲中断接收
   // 调用后开始监听串口数据，当串口空闲或缓冲区满时触发中断
-  Int_bootloader_init();
+  Int_BootloaderInit();
 
   /* USER CODE END 2 */
 
@@ -132,8 +132,8 @@ int main(void)
       // Flash操作流程：解锁→擦除→写入→锁定
       g_busy_processing = 1;
       HAL_FLASH_Unlock();         // 解锁Flash（允许写入操作）
-      Int_flash_erase();          // 判断并擦除目标Flash页（按需擦除）
-      Int_flash_write_halfword(); // 将数据写入Flash（处理奇偶长度拼接）
+      Int_FlashErase();          // 判断并擦除目标Flash页（按需擦除）
+      Int_FlashWriteHalfword(); // 将数据写入Flash（处理奇偶长度拼接）
       HAL_FLASH_Lock();           // 锁定Flash（保护数据不被意外修改）
 
       // 清空接收缓冲区，准备接收下一包数据
@@ -146,11 +146,11 @@ int main(void)
     }
 
     // ========== 接收进度显示 ==========
-      Int_bootloader_show_progress();
+      Int_BootloaderShowProgress();
 
 // ========== 超时检测与跳转 ==========
 // RECEIVE_TIMEOUT_MS 已在 int_bootloader.h 中定义，此处不再重复定义
-     Int_bootloader_check_timeout();
+     Int_BootloaderCheckTimeout();
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
